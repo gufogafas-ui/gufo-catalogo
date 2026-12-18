@@ -115,6 +115,7 @@ form{display:grid;gap:14px}
 #cat .hero p{margin:6px 0 0;color:var(--mute)}
 #q{width:min(320px,100%)}
 .lnk{border:0;background:none;padding:0;color:var(--ink);text-decoration:underline;min-height:32px}
+s{color:var(--mute);font-size:.9em}.price .pp{color:var(--acc)}.tag.promo{background:#b3261e;color:#fff}.sw button.ispromo{box-shadow:inset 0 -3px 0 #b3261e}.pbadge{font-style:normal;font-size:11px;background:#b3261e;color:#fff;border-radius:999px;padding:1px 7px;vertical-align:2px}
 #promoNote{border:1px solid var(--acc);border-radius:10px;padding:10px 14px;margin:0 0 12px;font-size:15px}
 .incl{font-size:13px;color:var(--mute)}
 .incl.p{color:var(--acc);font-weight:600}
@@ -353,11 +354,13 @@ form{display:grid;gap:14px}
 
 <script>
 {
-const CONFIG={registroURL:'https://script.google.com/macros/s/AKfycbxcG-dP3usKnQholW1h5GSVQjWrg4q7wsqXShhIkYvgAv2b3aixJJAlyM1eE4YrCZAnag/exec',mostrarPrecios:false,stockAl:'17/12/2026'};
+const CONFIG={registroURL:'https://script.google.com/macros/s/AKfycbxcG-dP3usKnQholW1h5GSVQjWrg4q7wsqXShhIkYvgAv2b3aixJJAlyM1eE4YrCZAnag/exec',mostrarPrecios:true,stockAl:'17/12/2026'};
 let P=[],loaded=false;
-const LINES={todos:'Todos',sel:'Gufo Selección',ace:'Acetato',met:'Metal',tr:'TR90',clip:'Clip on',sol:'Sol',kids:'Kids',promo:'Promoción'};
+const LINES={todos:'Todos',sel:'Nueva Temporada',ace:'Acetato',met:'Metal',tr:'TR90',clip:'Clip on',sol:'Sol',kids:'Kids',promo:'Promoción'};
 const MATCH={ace:p=>p.m==='Acetato'&&p.l!=='kids',met:p=>p.m==='Metal',tr:p=>p.m==='TR90'&&p.l!=='kids'};
-const TAGS={sel:['Gufo Selección','sel'],kids:['Kids',''],promo:['Promoción','sel']};
+const TAGS={sel:['Nueva Temporada','sel'],kids:['Kids','']};
+const uP=(p,k)=>{const c=p&&p.col.find(x=>x.k===k);return (c&&c.pp)||(p&&p.pr)||0};
+const VIEW=p=>{if(!p.col.length)return S.line==='promo'?null:p;const col=S.line==='promo'?p.col.filter(c=>c.pp):S.line==='todos'?p.col:p.col.filter(c=>!c.pp);if(!col.length)return null;if(!col.some(c=>c.k===S.pick[p.c]))S.pick[p.c]=(col.find(c=>c.q)||col[0]).k;return {...p,col}};
 const ZONA={Lucas:'Buenos Aires y CABA',Bruno:'Córdoba',Francis:'Resto del país'};
 const WHATSAPP={Lucas:'5491159389165',Bruno:'5493516328540',Francis:'5491141896913'};
 const ROL={Lucas:'asesor',Bruno:'asesor',Francis:'asesora'}; // número con código de país, sin + ni espacios, ej. 5491122334455
@@ -389,31 +392,31 @@ function show(){
 function renderCat(){
  $('chips').innerHTML=Object.entries(LINES).map(([k,v])=>`<button data-l="${k}" aria-pressed="${S.line===k}">${v}</button>`).join('');
  const q=S.q.toLowerCase().replace(/\s/g,'');
- const list=P.filter(p=>(S.line==='todos'||(MATCH[S.line]?MATCH[S.line](p):p.l===S.line))&&(!q||(p.c+p.m).toLowerCase().replace(/\s/g,'').includes(q)));
+ const list=P.filter(p=>(S.line==='todos'||S.line==='promo'||(MATCH[S.line]?MATCH[S.line](p):p.l===S.line))&&(!q||(p.c+p.m).toLowerCase().replace(/\s/g,'').includes(q))).map(VIEW).filter(Boolean);
  $('promoNote').hidden=S.line!=='promo';
  if(!loaded){$('grid').innerHTML='<p class="empty">Cargando catálogo…</p>';return}
  $('grid').innerHTML=list.length?list.map(p=>{
-  const c=colOf(p,S.pick[p.c]),t=tot(p),qt=S.qty[p.c]||1,dis=!t,ims=(c&&c.imgs)||[],gi=Math.min(S.gi[p.c]||0,Math.max(ims.length-1,0));
+  const c=colOf(p,S.pick[p.c]),pr=!!(c&&c.pp),t=tot(p),qt=S.qty[p.c]||1,dis=!t,ims=(c&&c.imgs)||[],gi=Math.min(S.gi[p.c]||0,Math.max(ims.length-1,0));
   return `<article class="card">
-   <div class="ph">${TAGS[p.l]?`<span class="tag ${TAGS[p.l][1]}">${TAGS[p.l][0]}</span>`:''}${pic(p,c&&c.k,gi)}${(p.img||(c&&c.img))?'':'<span class="soon">Foto próximamente</span>'}${ims.length>1?`<button class="gal prev" data-g="-1" data-c="${esc(p.c)}" aria-label="Foto anterior">‹</button><button class="gal next" data-g="1" data-c="${esc(p.c)}" aria-label="Foto siguiente">›</button><span class="dots">${ims.map((_,j)=>`<i class="${j===gi?'on':''}"></i>`).join('')}</span>`:''}</div>
+   <div class="ph">${pr?'<span class="tag promo">Promoción</span>':TAGS[p.l]?`<span class="tag ${TAGS[p.l][1]}">${TAGS[p.l][0]}</span>`:''}${pic(p,c&&c.k,gi)}${(p.img||(c&&c.img))?'':'<span class="soon">Foto próximamente</span>'}${ims.length>1?`<button class="gal prev" data-g="-1" data-c="${esc(p.c)}" aria-label="Foto anterior">‹</button><button class="gal next" data-g="1" data-c="${esc(p.c)}" aria-label="Foto siguiente">›</button><span class="dots">${ims.map((_,j)=>`<i class="${j===gi?'on':''}"></i>`).join('')}</span>`:''}</div>
    <div class="bd">
     <h3>${esc(p.c)}</h3>
     <div class="meta"><span>${esc(p.m)}</span>${p.l==='sel'?'<span>Edición limitada</span>':''}</div>
     ${p.cal?`<div class="meas"><span><b>${p.cal}</b>calibre</span><span><b>${p.pu}</b>puente</span><span><b>${p.va}</b>varilla</span></div>`:'<div class="meas"><span>Medidas a confirmar</span></div>'}
-    ${t?`<div class="sw">${p.col.map(x=>`<button data-c="${esc(p.c)}" data-k="${esc(x.k)}" aria-pressed="${x.k===c.k}" ${x.q?'':'disabled'}><i style="background:${x.hex||'#c9c9c4'}"></i>${esc(x.k)}</button>`).join('')}</div>
+    ${t?`<div class="sw">${p.col.map(x=>`<button data-c="${esc(p.c)}" data-k="${esc(x.k)}" aria-pressed="${x.k===c.k}" ${x.q?'':'disabled'} ${x.pp&&S.line==='todos'?'class="ispromo" title="En promoción"':''}><i style="background:${x.hex||'#c9c9c4'}"></i>${esc(x.k)}</button>`).join('')}</div>
     <div class="cname">Color ${esc(c.k)} · <span class="stock ${c.q<5?'low':''}">${c.q<5?'Últimas unidades':'Disponible'}</span></div>`:'<div class="cname"><span class="stock low">Sin stock por el momento</span></div>'}
-    <div class="incl ${p.l==='promo'?'p':''}">${p.l==='promo'?'Solo estuche rígido de plástico':'Estuche de ecocuero, paño y llavero'}</div>
-    <div class="price">${CONFIG.mostrarPrecios?'<b>'+money(p.pr)+'</b> por unidad':'Precio y condiciones con tu asesor'}</div>
+    <div class="incl ${pr?'p':''}">${pr?'Solo estuche rígido de plástico':'Estuche de ecocuero, paño y llavero'}</div>
+    <div class="price">${!CONFIG.mostrarPrecios||!(pr||p.pr)?'Precio y condiciones con tu asesor':pr?(p.pr>c.pp?`<s>${money(p.pr)}</s> `:'')+`<b class="pp">${money(c.pp)}</b> por unidad`:`<b>${money(p.pr)}</b> por unidad`}</div>
     <div class="add"><div class="qty"><button data-m="${esc(p.c)}" aria-label="Menos" ${dis?'disabled':''}>−</button><input id="q-${esc(p.c)}" value="${qt}" inputmode="numeric" aria-label="Cantidad" ${dis?'disabled':''}><button data-p="${esc(p.c)}" aria-label="Más" ${dis?'disabled':''}>+</button></div>
     <button class="btn" data-a="${esc(p.c)}" ${dis?'disabled':''}>Agregar</button></div>
-   </div></article>`}).join(''):S.line==='promo'?'<p class="empty">Todavía no hay modelos en Promoción. Cuando definan cuáles van, aparecen acá.</p>':'<p class="empty">No hay modelos con ese filtro.</p>';
+   </div></article>`}).join(''):S.line==='sel'?'<p class="empty">Muy pronto: la nueva temporada Gufo.</p>':S.line==='promo'?'<p class="empty">Todavía no hay modelos en Promoción.</p>':'<p class="empty">No hay modelos con ese filtro.</p>';
 }
 function renderCart(){if($('selCh'))$('selCh').value=(S.user&&S.user.seller)||'Francis';
  const n=S.cart.reduce((a,b)=>a+b.q,0);$('cartN').textContent=n;
  S.cart=S.cart.filter(it=>!loaded||P.some(x=>x.c===it.c));
- $('items').innerHTML=S.cart.length?S.cart.map((it,i)=>{const p=P.find(x=>x.c===it.c)||{c:it.c,m:'',col:[]};return `<div class="it">${pic(p,it.k)}<div><b>${esc(it.c)} · ${esc(it.k)}</b><span>${esc(p.m)}${p.cal?` · ${p.cal}□${p.pu} ${p.va}`:''}</span></div><div style="text-align:right"><div class="qty"><button data-cm="${i}" aria-label="Menos">−</button><input value="${it.q}" readonly aria-label="Cantidad"><button data-cp="${i}" aria-label="Más">+</button></div><button class="x" data-rm="${i}">Quitar</button></div></div>`}).join(''):'<p class="empty" style="padding-block:20px">Todavía no agregaste modelos.</p>';
- const sum=S.cart.reduce((a,it)=>a+it.q*((P.find(x=>x.c===it.c)||{}).pr||0),0);
- $('tot').innerHTML=`<span>${n} ${n===1?'armazón':'armazones'} · ${new Set(S.cart.map(i=>i.c)).size} ${new Set(S.cart.map(i=>i.c)).size===1?'modelo':'modelos'}</span>${CONFIG.mostrarPrecios?'<span>'+money(sum)+'</span>':''}`;
+ $('items').innerHTML=S.cart.length?S.cart.map((it,i)=>{const p=P.find(x=>x.c===it.c)||{c:it.c,m:'',col:[]};return `<div class="it">${pic(p,it.k)}<div><b>${esc(it.c)} · ${esc(it.k)}${(p.col.find(x=>x.k===it.k)||{}).pp?' <em class="pbadge">Promo</em>':''}</b><span>${esc(p.m)}${p.cal?` · ${p.cal}□${p.pu} ${p.va}`:''}${CONFIG.mostrarPrecios&&uP(p,it.k)?` · ${money(uP(p,it.k))} c/u`:''}</span></div><div style="text-align:right"><div class="qty"><button data-cm="${i}" aria-label="Menos">−</button><input value="${it.q}" readonly aria-label="Cantidad"><button data-cp="${i}" aria-label="Más">+</button></div><button class="x" data-rm="${i}">Quitar</button></div></div>`}).join(''):'<p class="empty" style="padding-block:20px">Todavía no agregaste modelos.</p>';
+ const sum=S.cart.reduce((a,it)=>a+it.q*uP(P.find(x=>x.c===it.c),it.k),0);
+ $('tot').innerHTML=`<span>${n} ${n===1?'armazón':'armazones'} · ${new Set(S.cart.map(i=>i.c)).size} ${new Set(S.cart.map(i=>i.c)).size===1?'modelo':'modelos'}</span>${CONFIG.mostrarPrecios&&sum?'<span>'+money(sum)+'</span>':''}`;
  $('send').disabled=!S.cart.length;
 }
 function renderTeam(){
@@ -453,11 +456,13 @@ $('items').onclick=e=>{const d=e.target.dataset;if(d.cp){const it=S.cart[d.cp],p
 $('send').onclick=()=>{const d=new Date(),n=String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-'+Math.random().toString(36).slice(2,5).toUpperCase(),seller=S.user.seller;
  S.peds.push({n,optica:S.user.optica,seller,fecha:d.getDate()+'/'+(d.getMonth()+1),lines:S.cart.map(i=>[i.c,i.k,i.q]),st:'new',nota:$('nota').value.trim()});
  const u=S.cart.reduce((a,b)=>a+b.q,0),ped=S.peds[S.peds.length-1];
- const txt=`Hola ${seller}, soy ${S.user.optica}. Te envío el pedido #${n} desde el catálogo Gufo:\n`+ped.lines.map(l=>`• ${l[0]} ${l[1]} x ${l[2]}`).join('\n')+(ped.nota?`\nNota: ${ped.nota}`:'')+`\nTotal: ${u} ${u===1?'armazón':'armazones'}.`;
+ const lp=l=>{const p=P.find(x=>x.c===l[0]),c=p&&p.col.find(x=>x.k===l[1]),v=uP(p,l[1]);return v?` · ${money(v)} c/u${c&&c.pp?' (promo)':''}`:''};
+ const imp=ped.lines.reduce((a,l)=>a+l[2]*uP(P.find(x=>x.c===l[0]),l[1]),0);
+ const txt=`Hola ${seller}, soy ${S.user.optica}. Te envío el pedido #${n} desde el catálogo Gufo:\n`+ped.lines.map(l=>`• ${l[0]} ${l[1]} x ${l[2]}${lp(l)}`).join('\n')+(ped.nota?`\nNota: ${ped.nota}`:'')+`\nTotal: ${u} ${u===1?'armazón':'armazones'}`+(imp?` · ${money(imp)} (valor de lista, a confirmar con stock)`:'')+'.';
  const tel=WHATSAPP[seller],wa=tel?`https://wa.me/${tel}?text=${encodeURIComponent(txt)}`:'';S.cart=[];$('nota').value='';save();renderCart();
  $('foot').hidden=true;$('items').hidden=true;$('done').hidden=false;
  $('done').innerHTML=`<h3>Pedido #${n} enviado</h3><p class="note">${u} ${u===1?'armazón':'armazones'}. Último paso: mandale el pedido a ${esc(seller)} por WhatsApp. Te contacta para confirmar stock, condiciones y forma de pago.</p>${wa?`<a class="btn wa" href="${wa}" target="_blank" rel="noopener">Enviar por WhatsApp a ${esc(seller)}</a>`:`<p class="note"><b>Número de WhatsApp de ${esc(seller)} pendiente de cargar.</b> Así se vería el mensaje:</p><pre class="msg">${esc(txt)}</pre>`}`;
- reg({tipo:'pedido',pedido:n,optica:S.user.optica,email:S.user.email,asesor:seller,detalle:ped.lines.map(l=>`${l[0]} ${l[1]} x ${l[2]}`).join(' | '),unidades:u,nota:ped.nota})};
+ reg({tipo:'pedido',pedido:n,optica:S.user.optica,email:S.user.email,asesor:seller,detalle:ped.lines.map(l=>`${l[0]} ${l[1]} x ${l[2]}${lp(l)}`).join(' | ')+(imp?` | Total lista ${money(imp)}`:''),unidades:u,nota:ped.nota})};
 $('team').onclick=e=>{const d=e.target.dataset;if(d.dg)S.peds.find(p=>p.n==d.dg).st='done';else return;renderTeam();save()};
 addEventListener('claude:export',e=>e.detail.setRows('#grid',P.map(p=>({Código:p.c,Línea:LINES[p.l]||p.m,Material:p.m,Calibre:p.cal??'',Puente:p.pu??'',Varilla:p.va??'',Colores:p.col.map(c=>c.k+' ('+c.q+')').join(', ')}))));
 show();
