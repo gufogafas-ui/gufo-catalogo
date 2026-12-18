@@ -125,6 +125,7 @@ s{color:var(--mute);font-size:.9em}.price .pp{color:var(--acc)}.tag.promo{backgr
 .chips{display:flex;gap:8px;overflow-x:auto;padding-block:16px}
 .chips button{flex:none;min-height:40px;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:0 16px;font-weight:500}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips.sub{padding-block:0 14px;gap:6px;align-items:center}.chips.sub[hidden]{display:none}.chips.sub span{flex:none;font-size:13px;color:var(--mute);margin-right:4px}.chips.sub button{min-height:32px;font-size:14px;padding:0 12px}.chips.sub button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}.chips.sub em{font-style:normal;opacity:.7;margin-left:5px;font-size:12px}
 .sample{font-size:13px;color:var(--mute);margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding-bottom:64px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
@@ -170,6 +171,7 @@ s{color:var(--mute);font-size:.9em}.price .pp{color:var(--acc)}.tag.promo{backgr
   </div></section>
   <div class="wrap">
     <div class="chips" id="chips"></div>
+    <div class="chips sub" id="subChips" hidden></div>
     <p id="promoNote" hidden><span class="pi" aria-hidden="true">%</span><span>Los modelos en Promoción se entregan <b>solo con estuche de plástico</b>, sin estuche de ecocuero, paño ni llavero.</span></p>
     <p class="sample">Cada color se identifica con su código (C1, C2…). Al recibir tu pedido, tu asesor verifica el stock y confirma tu compra.</p>
     <div class="grid" id="grid"></div>
@@ -223,7 +225,7 @@ s{color:var(--mute);font-size:.9em}.price .pp{color:var(--acc)}.tag.promo{backgr
 
   <section class="b"><div class="wrap">
     <h2>Qué incluye cada armazón</h2>
-    <p class="sub">Llega listo para exhibir y entregar al cliente.</p>
+    <p class="sub">Los modelos de <b>Nueva Temporada</b> llegan listos para exhibir y entregar al cliente, con todo esto incluido.</p>
     <div class="inc">
       <div>
         <img src="fotos/incluye/estuche.jpg" alt="Estuches de ecocuero Gufo, uno cerrado y uno abierto con un armazón adentro" loading="lazy">
@@ -395,7 +397,12 @@ function show(){
 function renderCat(){
  $('chips').innerHTML=Object.entries(LINES).map(([k,v])=>`<button data-l="${k}" aria-pressed="${S.line===k}">${v}</button>`).join('');
  const q=S.q.toLowerCase().replace(/\s/g,'');
- const list=P.filter(p=>(S.line==='todos'||S.line==='promo'||(MATCH[S.line]?MATCH[S.line](p):p.l===S.line))&&(!q||(p.c+p.m).toLowerCase().replace(/\s/g,'').includes(q))).map(VIEW).filter(Boolean);
+ const inL=(l,p)=>MATCH[l]?MATCH[l](p):p.l===l,SUBS=['ace','met','tr','clip','sol','kids'];
+ const promoAll=P.filter(p=>p.col.some(c=>c.pp));
+ if(S.line==='promo'){const opts=SUBS.map(l=>[l,promoAll.filter(p=>inL(l,p)).length]).filter(x=>x[1]);if(S.sub&&!opts.some(o=>o[0]===S.sub))S.sub='';
+  $('subChips').innerHTML='<span>Filtrar:</span>'+[['',promoAll.length]].concat(opts).map(([l,n])=>`<button data-sub="${l}" aria-pressed="${(S.sub||'')===l}">${l?LINES[l]:'Todas'}<em>${n}</em></button>`).join('')}
+ $('subChips').hidden=S.line!=='promo';
+ const list=P.filter(p=>(S.line==='todos'||(S.line==='promo'?(!S.sub||inL(S.sub,p)):inL(S.line,p)))&&(!q||(p.c+p.m).toLowerCase().replace(/\s/g,'').includes(q))).map(VIEW).filter(Boolean);
  $('promoNote').hidden=S.line!=='promo';
  if(!loaded){$('grid').innerHTML='<p class="empty">Cargando catálogo…</p>';return}
  $('grid').innerHTML=list.length?list.map(p=>{
@@ -445,7 +452,8 @@ $('fIn').onsubmit=e=>{e.preventDefault();pend={optica:$('inOpt').value.trim(),em
 $('pkBack').onclick=()=>{$('pickSel').hidden=true;$('fIn').hidden=false;$('inOpt').focus()};
 $('sellers').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||!pend)return;const d=new Date(),p=n=>String(n).padStart(2,'0');S.user={...pend,seller:b.dataset.s};reg({tipo:'ingreso',optica:S.user.optica,email:S.user.email,asesor:S.user.seller});S.ings.push({...S.user,f:`${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}`});pend=null;$('fIn').reset();$('pickSel').hidden=true;$('fIn').hidden=false;S.mode='apr';S.page='cat';show();scrollTo(0,0)};
 $('q').oninput=e=>{S.q=e.target.value;renderCat()};
-$('chips').onclick=e=>{const b=e.target.closest('[data-l]');if(b){S.line=b.dataset.l;renderCat()}};
+$('chips').onclick=e=>{const b=e.target.closest('[data-l]');if(b){S.line=b.dataset.l;S.sub='';renderCat()}};
+$('subChips').onclick=e=>{const b=e.target.closest('[data-sub]');if(b){S.sub=b.dataset.sub;renderCat()}};
 $('grid').onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.k){S.pick[d.c]=d.k;S.gi[d.c]=0;renderCat();return}
  if(d.g){const p=P.find(x=>x.c===d.c),ims=colOf(p,S.pick[d.c]).imgs||[];S.gi[d.c]=((S.gi[d.c]||0)+(+d.g)+ims.length)%ims.length;renderCat();return}
