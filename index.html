@@ -362,7 +362,7 @@ s{color:var(--mute);font-size:.9em}.price .pp{color:var(--acc)}.tag.promo{backgr
 const CONFIG={registroURL:'https://script.google.com/macros/s/AKfycbxcG-dP3usKnQholW1h5GSVQjWrg4q7wsqXShhIkYvgAv2b3aixJJAlyM1eE4YrCZAnag/exec',mostrarPrecios:true,stockAl:'17/12/2026'};
 let P=[],loaded=false;
 const LINES={todos:'Todos',sel:'Nueva Temporada',ace:'Acetato',met:'Metal',tr:'TR90',clip:'Clip on',sol:'Sol',kids:'Kids',promo:'Promoción'};
-const MATCH={clip:p=>p.m==='Clip on'||p.l==='clip',ace:p=>p.m==='Acetato'&&p.l!=='kids',met:p=>p.m==='Metal',tr:p=>p.m==='TR90'&&p.l!=='kids'};
+const MATCH={clip:p=>p.m==='Clip on'||p.l==='clip',ace:p=>p.m==='Acetato'&&p.l!=='kids',met:p=>p.m==='Metal',tr:p=>p.m==='TR90'&&p.l!=='kids'&&!p.kids,kids:p=>p.l==='kids'||p.kids};
 const TAGS={sel:['Nuevo','sel promo'],kids:['Kids','']};
 const uP=(p,k)=>{const c=p&&p.col.find(x=>x.k===k);return (c&&c.pp)||(p&&p.pr)||0};
 const VIEW=p=>{if(!p.col.length)return S.line==='promo'?null:p;const col=S.line==='promo'?p.col.filter(c=>c.pp):p.col;if(!col.length)return null;if(!col.some(c=>c.k===S.pick[p.c]))S.pick[p.c]=(col.find(c=>c.q&&c.img)||col.find(c=>c.q)||col[0]).k;return {...p,col}};
