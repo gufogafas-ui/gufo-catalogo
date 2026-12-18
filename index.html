@@ -117,7 +117,7 @@ form{display:grid;gap:14px}
 .lnk{border:0;background:none;padding:0;color:var(--ink);text-decoration:underline;min-height:32px}
 s{color:var(--mute);font-size:.9em}.price .pp{color:var(--acc)}.tag.promo{background:#b3261e;color:#fff}.sw button.ispromo{box-shadow:inset 0 -3px 0 #b3261e}.pbadge{font-style:normal;font-size:11px;background:#b3261e;color:#fff;border-radius:999px;padding:1px 7px;vertical-align:2px}
 #promoNote{display:flex;gap:14px;align-items:center;border:1.5px solid var(--acc);background:light-dark(#f6ede3,#2a2118);border-radius:14px;padding:16px 20px;margin:0 0 16px;font-size:17px;line-height:1.45}#promoNote[hidden]{display:none}#promoNote .pi{flex:none;width:44px;height:44px;border-radius:50%;background:#b3261e;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}#promoNote b{color:var(--acc)}
-.ph:has(.tag.promo) .gal{top:calc(50% + 10px)}.ph .tag.promo{top:5px;left:5px;width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:8.5px;font-weight:700;letter-spacing:.02em;line-height:1;text-transform:uppercase;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}
+.ph:has(.tag.promo) .gal{top:calc(50% + 10px)}.ph .tag.sel.promo{background:var(--acc);color:#fff}.ph .tag.promo{top:5px;left:5px;width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:8.5px;font-weight:700;letter-spacing:.02em;line-height:1;text-transform:uppercase;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}
 .soonbox{grid-column:1/-1;margin:24px auto;max-width:560px;width:100%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:40px 28px;box-shadow:0 1px 3px rgba(0,0,0,.06)}.soonbox img{height:46px;margin-bottom:14px}.soonbox small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:8px}.soonbox h3{font-size:26px;margin:0 0 8px}.soonbox p{margin:0;color:var(--mute);font-size:16px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .soonbox img{filter:invert(1)}}
 .incl{font-size:13px;color:var(--mute)}
@@ -362,10 +362,10 @@ s{color:var(--mute);font-size:.9em}.price .pp{color:var(--acc)}.tag.promo{backgr
 const CONFIG={registroURL:'https://script.google.com/macros/s/AKfycbxcG-dP3usKnQholW1h5GSVQjWrg4q7wsqXShhIkYvgAv2b3aixJJAlyM1eE4YrCZAnag/exec',mostrarPrecios:true,stockAl:'17/12/2026'};
 let P=[],loaded=false;
 const LINES={todos:'Todos',sel:'Nueva Temporada',ace:'Acetato',met:'Metal',tr:'TR90',clip:'Clip on',sol:'Sol',kids:'Kids',promo:'Promoción'};
-const MATCH={ace:p=>p.m==='Acetato'&&p.l!=='kids',met:p=>p.m==='Metal',tr:p=>p.m==='TR90'&&p.l!=='kids'};
-const TAGS={sel:['Nueva Temporada','sel'],kids:['Kids','']};
+const MATCH={clip:p=>p.m==='Clip on'||p.l==='clip',ace:p=>p.m==='Acetato'&&p.l!=='kids',met:p=>p.m==='Metal',tr:p=>p.m==='TR90'&&p.l!=='kids'};
+const TAGS={sel:['Nuevo','sel promo'],kids:['Kids','']};
 const uP=(p,k)=>{const c=p&&p.col.find(x=>x.k===k);return (c&&c.pp)||(p&&p.pr)||0};
-const VIEW=p=>{if(!p.col.length)return S.line==='promo'?null:p;const col=S.line==='promo'?p.col.filter(c=>c.pp):p.col;if(!col.length)return null;if(!col.some(c=>c.k===S.pick[p.c]))S.pick[p.c]=(col.find(c=>c.q)||col[0]).k;return {...p,col}};
+const VIEW=p=>{if(!p.col.length)return S.line==='promo'?null:p;const col=S.line==='promo'?p.col.filter(c=>c.pp):p.col;if(!col.length)return null;if(!col.some(c=>c.k===S.pick[p.c]))S.pick[p.c]=(col.find(c=>c.q&&c.img)||col.find(c=>c.q)||col[0]).k;return {...p,col}};
 const ZONA={Lucas:'Buenos Aires y CABA',Bruno:'Córdoba',Francis:'Resto del país'};
 const WHATSAPP={Lucas:'5491159389165',Bruno:'5493516328540',Francis:'5491141896913'};
 const ROL={Lucas:'asesor',Bruno:'asesor',Francis:'asesora'}; // número con código de país, sin + ni espacios, ej. 5491122334455
@@ -411,7 +411,7 @@ function renderCat(){
    <div class="ph">${pr?'<span class="tag promo">Promo</span>':TAGS[p.l]?`<span class="tag ${TAGS[p.l][1]}">${TAGS[p.l][0]}</span>`:''}${pic(p,c&&c.k,gi)}${(p.img||(c&&c.img))?'':'<span class="soon">Foto próximamente</span>'}${ims.length>1?`<button class="gal prev" data-g="-1" data-c="${esc(p.c)}" aria-label="Foto anterior">‹</button><button class="gal next" data-g="1" data-c="${esc(p.c)}" aria-label="Foto siguiente">›</button><span class="dots">${ims.map((_,j)=>`<i class="${j===gi?'on':''}"></i>`).join('')}</span>`:''}</div>
    <div class="bd">
     <h3>${esc(p.c)}</h3>
-    <div class="meta"><span>${esc(p.m)}</span>${p.l==='sel'?'<span>Edición limitada</span>':''}</div>
+    <div class="meta"><span>${esc(p.m)}</span></div>
     ${p.cal?`<div class="meas"><span><b>${p.cal}</b>calibre</span><span><b>${p.pu}</b>puente</span><span><b>${p.va}</b>varilla</span></div>`:'<div class="meas"><span>Medidas a confirmar</span></div>'}
     ${t?`<div class="sw">${p.col.map(x=>`<button data-c="${esc(p.c)}" data-k="${esc(x.k)}" aria-pressed="${x.k===c.k}" ${x.q?'':'disabled'} ${x.pp&&S.line==='todos'?'class="ispromo" title="En promoción"':''}><i style="background:${x.hex||'#c9c9c4'}"></i>${esc(x.k)}</button>`).join('')}</div>
     <div class="cname">Color ${esc(c.k)} · <span class="stock ${c.q<5?'low':''}">${c.q<5?'Últimas unidades':'Disponible'}</span></div>`:'<div class="cname"><span class="stock low">Sin stock por el momento</span></div>'}
