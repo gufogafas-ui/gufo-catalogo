@@ -363,7 +363,7 @@ const LINES={todos:'Todos',sel:'Nueva Temporada',ace:'Acetato',met:'Metal',tr:'T
 const MATCH={ace:p=>p.m==='Acetato'&&p.l!=='kids',met:p=>p.m==='Metal',tr:p=>p.m==='TR90'&&p.l!=='kids'};
 const TAGS={sel:['Nueva Temporada','sel'],kids:['Kids','']};
 const uP=(p,k)=>{const c=p&&p.col.find(x=>x.k===k);return (c&&c.pp)||(p&&p.pr)||0};
-const VIEW=p=>{if(!p.col.length)return S.line==='promo'?null:p;const col=S.line==='promo'?p.col.filter(c=>c.pp):S.line==='todos'?p.col:p.col.filter(c=>!c.pp);if(!col.length)return null;if(!col.some(c=>c.k===S.pick[p.c]))S.pick[p.c]=(col.find(c=>c.q)||col[0]).k;return {...p,col}};
+const VIEW=p=>{if(!p.col.length)return S.line==='promo'?null:p;const col=S.line==='promo'?p.col.filter(c=>c.pp):p.col;if(!col.length)return null;if(!col.some(c=>c.k===S.pick[p.c]))S.pick[p.c]=(col.find(c=>c.q)||col[0]).k;return {...p,col}};
 const ZONA={Lucas:'Buenos Aires y CABA',Bruno:'Córdoba',Francis:'Resto del país'};
 const WHATSAPP={Lucas:'5491159389165',Bruno:'5493516328540',Francis:'5491141896913'};
 const ROL={Lucas:'asesor',Bruno:'asesor',Francis:'asesora'}; // número con código de país, sin + ni espacios, ej. 5491122334455
