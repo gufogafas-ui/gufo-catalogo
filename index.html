@@ -414,7 +414,7 @@ function renderCat(){
     <div class="meta"><span>${esc(p.m)}</span></div>
     ${p.cal?`<div class="meas"><span><b>${p.cal}</b>calibre</span><span><b>${p.pu}</b>puente</span><span><b>${p.va}</b>varilla</span></div>`:'<div class="meas"><span>Medidas a confirmar</span></div>'}
     ${t?`<div class="sw">${p.col.map(x=>`<button data-c="${esc(p.c)}" data-k="${esc(x.k)}" aria-pressed="${x.k===c.k}" ${x.q?'':'disabled'} ${x.pp&&S.line==='todos'?'class="ispromo" title="En promoción"':''}><i style="background:${x.hex||'#c9c9c4'}"></i>${esc(x.k)}</button>`).join('')}</div>
-    <div class="cname">Color ${esc(c.k)} · <span class="stock ${c.q<5?'low':''}">${c.q<5?'Últimas unidades':'Disponible'}</span></div>`:'<div class="cname"><span class="stock low">Sin stock por el momento</span></div>'}
+    <div class="cname">Color ${esc(c.k)}${c.n?' · '+esc(c.n):''} · <span class="stock ${c.q<5?'low':''}">${c.q<5?'Últimas unidades':'Disponible'}</span></div>`:'<div class="cname"><span class="stock low">Sin stock por el momento</span></div>'}
     <div class="incl ${pr?'p':''}">${pr?'Solo estuche de plástico':'Estuche de ecocuero, paño y llavero'}</div>
     <div class="price">${!CONFIG.mostrarPrecios||!(pr||p.pr)?'Precio y condiciones con tu asesor':pr?(p.pr>c.pp?`<s>${money(p.pr)}</s> `:'')+`<b class="pp">${money(c.pp)}</b> por unidad`:`<b>${money(p.pr)}</b> por unidad`}</div>
     <div class="add"><div class="qty"><button data-m="${esc(p.c)}" aria-label="Menos" ${dis?'disabled':''}>−</button><input id="q-${esc(p.c)}" value="${qt}" inputmode="numeric" aria-label="Cantidad" ${dis?'disabled':''}><button data-p="${esc(p.c)}" aria-label="Más" ${dis?'disabled':''}>+</button></div>
