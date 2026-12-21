@@ -366,9 +366,9 @@ const MATCH={clip:p=>p.m==='Clip on'||p.l==='clip',ace:p=>p.m==='Acetato'&&p.l!=
 const TAGS={kids:['Kids','']};
 const uP=(p,k)=>{const c=p&&p.col.find(x=>x.k===k);return (c&&c.pp)||(p&&p.pr)||0};
 const VIEW=p=>{if(!p.col.length)return S.line==='promo'?null:p;const col=S.line==='promo'?p.col.filter(c=>c.pp):p.col;if(!col.length)return null;if(!col.some(c=>c.k===S.pick[p.c]))S.pick[p.c]=(col.find(c=>c.q&&c.img)||col.find(c=>c.q)||col[0]).k;return {...p,col}};
-const ZONA={Lucas:'Buenos Aires y CABA',Bruno:'Córdoba',Francis:'Resto del país'};
-const WHATSAPP={Lucas:'5491159389165',Bruno:'5493516328540',Francis:'5491141896913'};
-const ROL={Lucas:'asesor',Bruno:'asesor',Francis:'asesora'}; // número con código de país, sin + ni espacios, ej. 5491122334455
+const ZONA={Lucas:'Buenos Aires y CABA',Bruno:'Córdoba',Francis:'Resto del país','Luis Miguel':''};
+const WHATSAPP={Lucas:'5491159389165',Bruno:'5493516328540',Francis:'5491141896913','Luis Miguel':'5491135024913'};
+const ROL={Lucas:'asesor',Bruno:'asesor',Francis:'asesora','Luis Miguel':'asesor'}; // número con código de país, sin + ni espacios, ej. 5491122334455
 const NOPHOTO='<svg viewBox="0 0 96 50" aria-hidden="true"><path d="M6 15h35v21H6zM55 15h35v21H55z" fill="none" stroke="#9a9a95" stroke-width="3"/><path d="M41 22q7-5 14 0M6 17 1 14M90 17l5-3" fill="none" stroke="#9a9a95" stroke-width="3"/></svg>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>n?'$'+n.toLocaleString('es-AR'):'a confirmar';
@@ -444,9 +444,9 @@ $('aboutCta').onclick=()=>go('cat');
 $('aboutLogo').src=$('pieLogo').src=document.querySelector('.logo img').src;
 const MAPA='https://www.google.com/maps/d/embed?mid=1ONFiWpKZnuIFz-3teZXhbObjZw6H4Pw&ehbc=2E312F';
 $('mapa').innerHTML=/claude|anthropic/.test(location.hostname)||location.protocol==='blob:'?'<div class="ph">Acá va el mapa interactivo de puntos de venta.<br>Se ve en la versión publicada del catálogo.</div>':`<iframe src="${MAPA}" title="Mapa de puntos de venta Gufo" loading="lazy"></iframe>`;
-const SELS=['Lucas','Bruno','Francis'];let pend=null;
-$('sellers').innerHTML=SELS.map(s=>`<button class="sel" type="button" data-s="${s}"><span class="av">${s[0]}</span><span><b>${s}</b><span>${ROL[s][0].toUpperCase()+ROL[s].slice(1)} comercial · ${ZONA[s]}</span></span><i>Elegir</i></button>`).join('');
-$('selCh').innerHTML=SELS.map(s=>`<option value="${s}">${s} · ${ZONA[s]}</option>`).join('');
+const SELS=['Lucas','Luis Miguel','Francis'];let pend=null;
+$('sellers').innerHTML=SELS.map(s=>`<button class="sel" type="button" data-s="${s}"><span class="av">${s.split(' ').map(w=>w[0]).join('')}</span><span><b>${s}</b><span>${ROL[s][0].toUpperCase()+ROL[s].slice(1)} comercial${ZONA[s]?' · '+ZONA[s]:''}</span></span><i>Elegir</i></button>`).join('');
+$('selCh').innerHTML=SELS.map(s=>`<option value="${s}">${s}${ZONA[s]?' · '+ZONA[s]:''}</option>`).join('');
 $('selCh').onchange=e=>{S.user.seller=e.target.value;show()};
 $('fIn').onsubmit=e=>{e.preventDefault();pend={optica:$('inOpt').value.trim(),email:$('inMail').value.trim()};$('pkOpt').textContent=pend.optica;$('fIn').hidden=true;$('pickSel').hidden=false;$('sellers').querySelector('button').focus()};
 $('pkBack').onclick=()=>{$('pickSel').hidden=true;$('fIn').hidden=false;$('inOpt').focus()};
