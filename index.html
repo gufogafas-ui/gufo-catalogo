@@ -70,7 +70,7 @@ header .sp{flex:1}
 .sellers{display:grid;gap:10px}
 .sel{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:14px;text-align:left;background:#fff;border:1.5px solid #dcdcd7;border-radius:14px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit;transition:border-color .15s,transform .15s}
 .sel:hover,.sel:focus-visible{border-color:#111;transform:translateY(-1px)}
-.sel .av{width:52px;height:52px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
+.sel .av.sm{font-size:12px;line-height:1.1;text-align:center}.sel .av{width:52px;height:52px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:700;font-size:20px}
 .sel b{display:block;font-size:17px;color:#111}.sel span span{font-size:13px;color:var(--mute)}
 .sel i{font-style:normal;font-size:13px;font-weight:600;background:#111;color:#fff;border:1px solid #111;border-radius:999px;padding:7px 16px}.sel:hover i{background:#333}
 .sel.rec{border-color:#111}.sel .tag{display:inline-block;margin-left:6px;font-size:11px;background:#25d366;color:#fff;border-radius:999px;padding:2px 8px;vertical-align:2px}
@@ -445,7 +445,7 @@ $('aboutLogo').src=$('pieLogo').src=document.querySelector('.logo img').src;
 const MAPA='https://www.google.com/maps/d/embed?mid=1ONFiWpKZnuIFz-3teZXhbObjZw6H4Pw&ehbc=2E312F';
 $('mapa').innerHTML=/claude|anthropic/.test(location.hostname)||location.protocol==='blob:'?'<div class="ph">Acá va el mapa interactivo de puntos de venta.<br>Se ve en la versión publicada del catálogo.</div>':`<iframe src="${MAPA}" title="Mapa de puntos de venta Gufo" loading="lazy"></iframe>`;
 const SELS=['Lucas','Luis Miguel','Francis'];let pend=null;
-$('sellers').innerHTML=SELS.map(s=>`<button class="sel" type="button" data-s="${s}"><span class="av">${s.split(' ').map(w=>w[0]).join('')}</span><span><b>${s}</b><span>${ROL[s][0].toUpperCase()+ROL[s].slice(1)} comercial${ZONA[s]?' · '+ZONA[s]:''}</span></span><i>Elegir</i></button>`).join('');
+$('sellers').innerHTML=SELS.map(s=>`<button class="sel" type="button" data-s="${s}"><span class="av${s.includes(' ')?' sm':''}">${s.includes(' ')?s.split(' ')[0]+' '+s.split(' ')[1][0]:s[0]}</span><span><b>${s}</b><span>${ROL[s][0].toUpperCase()+ROL[s].slice(1)} comercial${ZONA[s]?' · '+ZONA[s]:''}</span></span><i>Elegir</i></button>`).join('');
 $('selCh').innerHTML=SELS.map(s=>`<option value="${s}">${s}${ZONA[s]?' · '+ZONA[s]:''}</option>`).join('');
 $('selCh').onchange=e=>{S.user.seller=e.target.value;show()};
 $('fIn').onsubmit=e=>{e.preventDefault();pend={optica:$('inOpt').value.trim(),email:$('inMail').value.trim()};$('pkOpt').textContent=pend.optica;$('fIn').hidden=true;$('pickSel').hidden=false;$('sellers').querySelector('button').focus()};
