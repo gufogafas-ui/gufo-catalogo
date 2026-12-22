@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<script>window.onerror=function(m,s,l,c){try{var d=document.createElement('div');d.setAttribute('style','position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#b3261e;color:#fff;padding:10px 12px;border-radius:10px;font:13px/1.4 -apple-system,sans-serif');d.textContent='El catálogo no pudo cargar en este dispositivo. Mandá captura de este mensaje a Gufo: '+m+' (línea '+l+':'+c+') · '+navigator.userAgent;var a=function(){document.body.appendChild(d)};document.body?a():document.addEventListener('DOMContentLoaded',a)}catch(e){}};</script>
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -477,7 +478,7 @@ $('send').onclick=()=>{const d=new Date(),n=String(d.getFullYear()).slice(2)+Str
  $('done').innerHTML=`<h3>Pedido #${n} enviado</h3><p class="note">${u} ${u===1?'armazón':'armazones'}. Último paso: mandale el pedido a ${esc(seller)} por WhatsApp. Te contacta para confirmar stock, condiciones y forma de pago.</p>${wa?`<a class="btn wa" href="${wa}" target="_blank" rel="noopener">Enviar por WhatsApp a ${esc(seller)}</a>`:`<p class="note"><b>Número de WhatsApp de ${esc(seller)} pendiente de cargar.</b> Así se vería el mensaje:</p><pre class="msg">${esc(txt)}</pre>`}`;
  reg({tipo:'pedido',pedido:n,optica:S.user.optica,email:S.user.email,asesor:seller,detalle:ped.lines.map(l=>`${l[0]} ${l[1]} x ${l[2]}${lp(l)}`).join(' | ')+(imp?` | Total lista ${money(imp)}`:''),unidades:u,nota:ped.nota})};
 $('team').onclick=e=>{const d=e.target.dataset;if(d.dg)S.peds.find(p=>p.n==d.dg).st='done';else return;renderTeam();save()};
-addEventListener('claude:export',e=>e.detail.setRows('#grid',P.map(p=>({Código:p.c,Línea:LINES[p.l]||p.m,Material:p.m,Calibre:p.cal??'',Puente:p.pu??'',Varilla:p.va??'',Colores:p.col.map(c=>c.k+' ('+c.q+')').join(', ')}))));
+addEventListener('claude:export',e=>e.detail.setRows('#grid',P.map(p=>({Código:p.c,Línea:LINES[p.l]||p.m,Material:p.m,Calibre:(p.cal==null?'':p.cal),Puente:(p.pu==null?'':p.pu),Varilla:(p.va==null?'':p.va),Colores:p.col.map(c=>c.k+' ('+c.q+')').join(', ')}))));
 show();
 fetch('productos.json').then(r=>r.json()).then(d=>{P=d;loaded=true;show()}).catch(()=>{$('grid').innerHTML='<p class="empty">No se pudo cargar el catálogo. Recargá la página.</p>'});
 }
