@@ -145,7 +145,7 @@ s{color:var(--mute);font-size:.9em}.price .pp{color:var(--acc)}.tag.promo{backgr
 .ph img{cursor:zoom-in}
 #ord{flex:none;padding:0 12px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px}
 .ship{margin:12px 20px 4px;padding:10px 12px;border-radius:10px;background:var(--pn);border:1px solid var(--acc);font-size:14px}.ship b{color:var(--acc)}.ship .bar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}.ship .bar i{display:block;height:100%;background:var(--acc);border-radius:3px}.ship.ok{border-color:var(--ok)}.ship.ok b{color:var(--ok)}.ship.ok .bar i{background:var(--ok)}
-.multi{display:flex;flex-direction:column;gap:6px}.mrow{display:flex;align-items:center;gap:8px;font-size:14px}.mrow>i{flex:none;width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}.mrow>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qty.sm button{width:30px;height:30px}.qty.sm input{width:34px;height:30px}.multi .btn{margin-top:6px}
+.multi{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}.mtog{background:none;border:0;padding:4px 0;font:inherit;font-size:14px;color:var(--acc);cursor:pointer;text-decoration:underline;text-underline-offset:3px}.mtog span{text-decoration:none;display:inline-block;margin-left:4px}.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:6px 0 8px}.mrow{display:flex;align-items:center;gap:8px;font-size:14px}.mrow>i{flex:none;width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.15)}.mrow>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qty.sm button{width:30px;height:30px}.qty.sm input{width:34px;height:30px}.multi .btn{width:100%}
 .ph:has(.tag.promo) .gal{top:calc(50% + 10px)}.ph .tag.sel.promo{background:var(--acc);color:#fff}.ph .tag.promo{top:5px;left:5px;width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:8.5px;font-weight:700;letter-spacing:.02em;line-height:1;text-transform:uppercase;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}
 .soonbox{grid-column:1/-1;margin:24px auto;max-width:560px;width:100%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:40px 28px;box-shadow:0 1px 3px rgba(0,0,0,.06)}.soonbox img{height:46px;margin-bottom:14px}.soonbox small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:8px}.soonbox h3{font-size:26px;margin:0 0 8px}.soonbox p{margin:0;color:var(--mute);font-size:16px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .soonbox img{filter:invert(1)}}
@@ -196,7 +196,7 @@ s{color:var(--mute);font-size:.9em}.price .pp{color:var(--acc)}.tag.promo{backgr
 <main id="cat" hidden>
   <section class="hero"><div class="wrap">
     <div><h1>Catálogo</h1><p id="catSub"><button class="lnk" id="toAbout">Condiciones</button></p></div>
-    <div class="srch"><input id="q" type="search" placeholder="Buscar por código, ej. AP43" aria-label="Buscar"><select id="ord" aria-label="Ordenar"><option value="rel">Más relevantes</option><option value="new">Más nuevos</option><option value="sold" hidden>Más vendidos</option></select></div>
+    <div class="srch"><input id="q" type="search" placeholder="Buscar por código, ej. AP43" aria-label="Buscar"><select id="ord" aria-label="Ordenar"><option value="rel">Más relevantes</option><option value="new">Más nuevos</option><option value="sold" hidden>Más vendidos</option><option value="price">Menor precio</option></select></div>
   </div></section>
   <div class="wrap">
     <div class="chips" id="chips"></div>
@@ -390,7 +390,7 @@ const colOf=(p,k)=>p.col.find(c=>c.k===k)||p.col[0];
 const tot=p=>p.col.reduce((a,c)=>a+c.q,0);
 const $=id=>document.getElementById(id);
 
-let S={mode:'new',page:'cat',gi:{},line:'todos',q:'',ord:'rel',mq:{},pick:{},qty:{},cart:[],user:null,
+let S={mode:'new',page:'cat',gi:{},line:'todos',q:'',ord:'rel',mq:{},mo:{},pick:{},qty:{},cart:[],user:null,
  ings:[],
  peds:[]};
 try{const s=JSON.parse(localStorage.getItem('gufo-cat-bruno')||'null');if(s&&s.v===1&&s.user){S.user=s.user;S.cart=s.cart||[];S.mode='apr'}}catch(e){}
@@ -416,8 +416,11 @@ function show(){
  $('who').textContent=S.mode==='apr'?S.user.optica+' · '+ROL[S.user.seller]+': '+S.user.seller+' · ':S.mode==='team'?'Francis · administración':'';
  if(S.mode==='apr')renderCat();if(S.mode==='team')renderTeam();renderCart();save();
 }
-function multiAdd(p){const rows=p.col.filter(x=>x.q).map(x=>{const v=S.mq[p.c+'|'+x.k]||0;return `<div class="mrow"><i style="background:${x.hex||'#c9c9c4'}"></i><span>${esc(x.k)}${x.n?' · '+esc(x.n):''}</span><div class="qty sm"><button data-mm="1" data-c="${esc(p.c)}" data-mk="${esc(x.k)}" aria-label="Menos ${esc(x.k)}">−</button><input id="mq-${esc(p.c)}-${esc(x.k)}" value="${v}" readonly aria-label="Cantidad ${esc(x.k)}"><button data-mp="1" data-c="${esc(p.c)}" data-mk="${esc(x.k)}" aria-label="Más ${esc(x.k)}">+</button></div></div>`}).join('');
- return `<div class="multi">${rows}<button class="btn" data-ma="${esc(p.c)}">Agregar colores</button></div>`}
+function multiAdd(p){const open=!!S.mo[p.c];
+ const head=`<button class="mtog" data-mo="${esc(p.c)}" aria-expanded="${open}">Agregar varios colores <span>${open?'▴':'▾'}</span></button>`;
+ if(!open)return `<div class="multi">${head}</div>`;
+ const rows=p.col.filter(x=>x.q).map(x=>{const v=S.mq[p.c+'|'+x.k]||0;return `<div class="mrow"><i style="background:${x.hex||'#c9c9c4'}"></i><span>${esc(x.k)}</span><div class="qty sm"><button data-mm="1" data-c="${esc(p.c)}" data-mk="${esc(x.k)}" aria-label="Menos ${esc(x.k)}">−</button><input id="mq-${esc(p.c)}-${esc(x.k)}" value="${v}" readonly aria-label="Cantidad ${esc(x.k)}"><button data-mp="1" data-c="${esc(p.c)}" data-mk="${esc(x.k)}" aria-label="Más ${esc(x.k)}">+</button></div></div>`}).join('');
+ return `<div class="multi open">${head}<div class="mgrid">${rows}</div><button class="btn" data-ma="${esc(p.c)}">Agregar colores</button></div>`}
 function renderCat(){
  $('chips').innerHTML=Object.entries(LINES).map(([k,v])=>`<button data-l="${k}" aria-pressed="${S.line===k}">${v}</button>`).join('');
  const q=S.q.toLowerCase().replace(/\s/g,'');
@@ -429,6 +432,7 @@ function renderCat(){
  const list=P.filter(p=>(S.line==='todos'||(S.line==='promo'?(!S.sub||inL(S.sub,p)):inL(S.line,p)))&&(!q||(p.c+p.m).toLowerCase().replace(/\s/g,'').includes(q))).map(VIEW).filter(Boolean);
  if(S.ord==='new'){const ix=new Map(P.map((p,i)=>[p.c,i]));list.sort((a,b)=>((b.nt?1:0)-(a.nt?1:0))||(ix.get(b.c)-ix.get(a.c)))}
  else if(S.ord==='sold'){list.sort((a,b)=>(b.v||0)-(a.v||0))}
+ else if(S.ord==='price'){const mp=p=>{const v=p.col.filter(c=>c.q).map(c=>c.pp||p.pr||0).filter(Boolean);return v.length?Math.min.apply(null,v):(p.pr||1e9)};list.sort((a,b)=>mp(a)-mp(b))}
  $('promoNote').hidden=false;
  if(!loaded){$('grid').innerHTML='<p class="empty">Cargando catálogo…</p>';return}
  $('grid').innerHTML=list.length?list.map(p=>{
@@ -443,8 +447,8 @@ function renderCat(){
     <div class="cname">Color ${esc(c.k)}${c.n?' · '+esc(c.n):''} · <span class="stock ${c.q<5?'low':''}">${c.q<5?'Últimas unidades':'Disponible'}</span></div>`:'<div class="cname"><span class="stock low">Sin stock por el momento</span></div>'}
     <div class="incl ${pr?'p':''}">${pr?'Solo estuche de plástico':'Estuche de ecocuero, paño y llavero'}</div>
     <div class="price">${!CONFIG.mostrarPrecios||!(pr||p.pr)?'Precio y condiciones con tu asesor':pr?(p.pr>c.pp?`<s>${money(p.pr)}</s> `:'')+`<b class="pp">${money(c.pp)}</b> por unidad`:`<b>${money(p.pr)}</b> por unidad`}</div>
-    ${isKids(p)&&t&&p.col.filter(x=>x.q).length>1?multiAdd(p):`<div class="add"><div class="qty"><button data-m="${esc(p.c)}" aria-label="Menos" ${dis?'disabled':''}>−</button><input id="q-${esc(p.c)}" value="${qt}" inputmode="numeric" aria-label="Cantidad" ${dis?'disabled':''}><button data-p="${esc(p.c)}" aria-label="Más" ${dis?'disabled':''}>+</button></div>
-    <button class="btn" data-a="${esc(p.c)}" ${dis?'disabled':''}>Agregar</button></div>`}
+    <div class="add"><div class="qty"><button data-m="${esc(p.c)}" aria-label="Menos" ${dis?'disabled':''}>−</button><input id="q-${esc(p.c)}" value="${qt}" inputmode="numeric" aria-label="Cantidad" ${dis?'disabled':''}><button data-p="${esc(p.c)}" aria-label="Más" ${dis?'disabled':''}>+</button></div>
+    <button class="btn" data-a="${esc(p.c)}" ${dis?'disabled':''}>Agregar</button></div>${isKids(p)&&t&&p.col.filter(x=>x.q).length>1?multiAdd(p):''}
    </div></article>`}).join(''):S.line==='sel'?`<div class="soonbox"><img src="${$('pieLogo').src}" alt=""><small>Nueva Temporada</small><h3>Muy pronto</h3><p>Estamos preparando los nuevos modelos Gufo. Volvé a visitarnos en los próximos días.</p></div>`:S.line==='promo'?'<p class="empty">Todavía no hay modelos en Promoción.</p>':'<p class="empty">No hay modelos con ese filtro.</p>';
 }
 function renderCart(){if($('selCh'))$('selCh').value=(S.user&&S.user.seller)||'Francis';
@@ -511,6 +515,7 @@ $('lbStage').addEventListener('touchend',function(e){if(!tx0||LB.z)return;var t=
 document.addEventListener('keydown',function(e){if($('lb').hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbStep(-1);if(e.key==='ArrowRight')lbStep(1)});
 $('grid').onclick=e=>{const ph=e.target.tagName==='IMG'&&e.target.closest('.ph');if(ph){const card=ph.closest('.card'),code=card&&card.querySelector('.gal,[data-c]')&&card.querySelector('[data-c]').dataset.c;const p=P.find(x=>x.c===code);if(p){const c=colOf(p,S.pick[p.c]),ims=(c&&c.imgs&&c.imgs.length?c.imgs:[c&&c.img||p.img]).filter(Boolean);if(ims.length){lbOpen(ims,S.gi[p.c]||0,p.c+' · '+(c?c.k:''));track(p.c,c?c.k:'','Abrió foto');return}}}const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.k){S.pick[d.c]=d.k;S.gi[d.c]=0;renderCat();return}
+ if(d.mo){S.mo[d.mo]=!S.mo[d.mo];renderCat();return}
  if(d.mm||d.mp){const p=P.find(x=>x.c===d.c),key=d.c+'|'+d.mk,ex=S.cart.find(i=>i.c===d.c&&i.k===d.mk),mx=Math.max(0,colOf(p,d.mk).q-(ex?ex.q:0));let v=(S.mq[key]||0)+(d.mp?1:-1);v=Math.max(0,Math.min(mx,v));S.mq[key]=v;const inp=$('mq-'+d.c+'-'+d.mk);if(inp)inp.value=v;return}
  if(d.ma){const p=P.find(x=>x.c===d.ma);let n=0;p.col.forEach(x=>{const key=p.c+'|'+x.k,v=S.mq[key]||0;if(v>0){const ex=S.cart.find(i=>i.c===p.c&&i.k===x.k);ex?ex.q+=v:S.cart.push({c:p.c,k:x.k,q:v});n+=v;track(p.c,x.k,'Agregó al pedido');S.mq[key]=0}});
   if(!n){t.textContent='Elegí cantidades';setTimeout(()=>t.textContent='Agregar colores',1400);return}
