@@ -121,6 +121,15 @@ form{display:grid;gap:14px}
 .lnk{border:0;background:none;padding:0;color:var(--ink);text-decoration:underline;min-height:32px}
 s{color:var(--mute);font-size:.9em}.price .pp{color:var(--acc)}.tag.promo{background:#b3261e;color:#fff}.sw button.ispromo{box-shadow:inset 0 -3px 0 #b3261e}.pbadge{font-style:normal;font-size:11px;background:#b3261e;color:#fff;border-radius:999px;padding:1px 7px;vertical-align:2px}
 #promoNote{display:flex;gap:14px;align-items:center;border:1.5px solid var(--acc);background:var(--pn);border-radius:14px;padding:16px 20px;margin:0 0 16px;font-size:17px;line-height:1.45}#promoNote[hidden]{display:none}#promoNote .pi{flex:none;width:44px;height:44px;border-radius:50%;background:#b3261e;color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700}#promoNote b{color:var(--acc)}
+#lb{position:fixed;inset:0;z-index:60;background:#0d0d0d;display:flex;align-items:center;justify-content:center}#lb[hidden]{display:none}
+.lbstage{width:100%;height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:zoom-in}
+.lbstage.z{cursor:zoom-out}
+#lbImg{max-width:100%;max-height:86vh;transition:transform .2s ease;transform-origin:50% 50%;user-select:none;-webkit-user-drag:none}
+.lbstage.z #lbImg{transition:none}
+.lbx{position:absolute;top:10px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.lbn{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:28px;line-height:1;cursor:pointer}.lbn.prev{left:10px}.lbn.next{right:10px}.lbn[hidden]{display:none}
+.lbcap{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#ddd;font-size:14px;pointer-events:none}
+.ph img{cursor:zoom-in}
 .ph:has(.tag.promo) .gal{top:calc(50% + 10px)}.ph .tag.sel.promo{background:var(--acc);color:#fff}.ph .tag.promo{top:5px;left:5px;width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:8.5px;font-weight:700;letter-spacing:.02em;line-height:1;text-transform:uppercase;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}
 .soonbox{grid-column:1/-1;margin:24px auto;max-width:560px;width:100%;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:40px 28px;box-shadow:0 1px 3px rgba(0,0,0,.06)}.soonbox img{height:46px;margin-bottom:14px}.soonbox small{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);font-weight:600;margin-bottom:8px}.soonbox h3{font-size:26px;margin:0 0 8px}.soonbox p{margin:0;color:var(--mute);font-size:16px}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .soonbox img{filter:invert(1)}}
@@ -325,6 +334,12 @@ s{color:var(--mute);font-size:.9em}.price .pp{color:var(--acc)}.tag.promo{backgr
 .msg{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:12px;font-family:inherit;font-size:14px;line-height:1.5;margin:0}
 </style>
 <div id="scrim" hidden></div>
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="lbx" id="lbClose" aria-label="Cerrar">×</button>
+  <div class="lbstage" id="lbStage"><img id="lbImg" alt=""></div>
+  <button class="lbn prev" id="lbPrev" aria-label="Foto anterior">‹</button><button class="lbn next" id="lbNext" aria-label="Foto siguiente">›</button>
+  <div class="lbcap" id="lbCap"></div>
+</div>
 <aside id="drawer" hidden aria-label="Pedido">
   <header><h2>Tu pedido</h2><button class="btn ghost" id="close">Cerrar</button></header>
   <div id="items"></div>
@@ -436,7 +451,28 @@ $('sellers').onclick=e=>{const b=e.target.closest('[data-s]');if(!b||!pend)retur
 $('q').oninput=e=>{S.q=e.target.value;renderCat()};
 $('chips').onclick=e=>{const b=e.target.closest('[data-l]');if(b){S.line=b.dataset.l;S.sub='';renderCat()}};
 $('subChips').onclick=e=>{const b=e.target.closest('[data-sub]');if(b){S.sub=b.dataset.sub;renderCat()}};
-$('grid').onclick=e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+
+var LB={ims:[],i:0,cap:'',z:false};
+function lbShow(){var im=$('lbImg');im.src=LB.ims[LB.i];im.style.transform='';LB.z=false;$('lbStage').classList.remove('z');
+ $('lbCap').textContent=LB.cap+(LB.ims.length>1?' · '+(LB.i+1)+'/'+LB.ims.length:'');$('lbPrev').hidden=$('lbNext').hidden=LB.ims.length<2}
+function lbOpen(ims,i,cap){LB.ims=ims;LB.i=i||0;LB.cap=cap;$('lb').hidden=false;document.body.style.overflow='hidden';lbShow()}
+function lbClose(){$('lb').hidden=true;document.body.style.overflow=''}
+function lbStep(d){LB.i=(LB.i+d+LB.ims.length)%LB.ims.length;lbShow()}
+function lbZoomAt(cx,cy){var im=$('lbImg'),r=im.getBoundingClientRect();
+ if(LB.z){im.style.transform='';LB.z=false;$('lbStage').classList.remove('z');return}
+ var ox=((cx-r.left)/r.width*100),oy=((cy-r.top)/r.height*100);im.style.transformOrigin=ox+'% '+oy+'%';im.style.transform='scale(2.5)';LB.z=true;$('lbStage').classList.add('z')}
+function lbPan(cx,cy){if(!LB.z)return;var im=$('lbImg'),st=$('lbStage').getBoundingClientRect();
+ im.style.transformOrigin=((cx-st.left)/st.width*100)+'% '+((cy-st.top)/st.height*100)+'%'}
+$('lbClose').onclick=lbClose;$('lbPrev').onclick=function(){lbStep(-1)};$('lbNext').onclick=function(){lbStep(1)};
+$('lb').onclick=function(e){if(e.target.id==='lb')lbClose()};
+$('lbStage').onclick=function(e){if(e.target.id==='lbImg')lbZoomAt(e.clientX,e.clientY);else lbClose()};
+$('lbStage').onmousemove=function(e){lbPan(e.clientX,e.clientY)};
+var tx0=null;
+$('lbStage').addEventListener('touchstart',function(e){if(e.touches.length===1)tx0=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
+$('lbStage').addEventListener('touchmove',function(e){if(LB.z&&e.touches.length===1){lbPan(e.touches[0].clientX,e.touches[0].clientY);e.preventDefault()}},{passive:false});
+$('lbStage').addEventListener('touchend',function(e){if(!tx0||LB.z)return;var t=e.changedTouches[0],dx=t.clientX-tx0[0];if(Math.abs(dx)>50&&Math.abs(t.clientY-tx0[1])<60&&LB.ims.length>1){lbStep(dx<0?1:-1);e.preventDefault()}tx0=null});
+document.addEventListener('keydown',function(e){if($('lb').hidden)return;if(e.key==='Escape')lbClose();if(e.key==='ArrowLeft')lbStep(-1);if(e.key==='ArrowRight')lbStep(1)});
+$('grid').onclick=e=>{const ph=e.target.tagName==='IMG'&&e.target.closest('.ph');if(ph){const card=ph.closest('.card'),code=card&&card.querySelector('.gal,[data-c]')&&card.querySelector('[data-c]').dataset.c;const p=P.find(x=>x.c===code);if(p){const c=colOf(p,S.pick[p.c]),ims=(c&&c.imgs&&c.imgs.length?c.imgs:[c&&c.img||p.img]).filter(Boolean);if(ims.length){lbOpen(ims,S.gi[p.c]||0,p.c+' · '+(c?c.k:''));return}}}const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.k){S.pick[d.c]=d.k;S.gi[d.c]=0;renderCat();return}
  if(d.g){const p=P.find(x=>x.c===d.c),ims=colOf(p,S.pick[d.c]).imgs||[];S.gi[d.c]=((S.gi[d.c]||0)+(+d.g)+ims.length)%ims.length;renderCat();return}
  const c=d.m||d.p||d.a;if(!c)return;const inp=$('q-'+c);let v=Math.max(1,parseInt(inp.value)||1);
