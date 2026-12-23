@@ -44,6 +44,9 @@ rep('<h1>Catálogo exclusivo para ópticas</h1>', '<h1>Promoción para ópticas<
 h = re.sub(r'  <section class="b"><div class="wrap">\n    <h2>Qué incluye cada armazón</h2>.*?</div></section>\n', '', h, count=1, flags=re.S)
 rep('Qué incluye cada armazón y condiciones', 'Condiciones')
 
+h = h.replace('<meta property="og:url" content="https://gufogafas-ui.github.io/gufo-catalogo/">', '<meta property="og:url" content="https://gufogafas-ui.github.io/gufo-catalogo/bruno/">')
+h = h.replace('content="Armazones Gufo: Nueva Temporada y Promoción.', 'content="Armazones Gufo en Promoción.')
+h = h.replace('<link rel="manifest" href="manifest.json">', '')
 out = root / 'bruno'
 out.mkdir(exist_ok=True)
 (out / 'index.html').write_text(h, encoding='utf-8')
