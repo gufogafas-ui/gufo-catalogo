@@ -285,6 +285,7 @@ s{color:var(--mute);font-size:.9em}.price .pp{color:var(--acc)}.tag.promo{backgr
       <div><b>48 a 72 h</b><span>de entrega una vez confirmado el pedido</span></div>
       <div><b>Asesor por zona</b><span>una persona de Gufo que conoce tu óptica</span></div>
     </div>
+    <p class="garan" id="ab-garantia"><b>Falla de fábrica:</b> si un armazón tiene un defecto de fabricación, nos hacemos cargo. No cubre roturas por golpes, por sentarse encima ni por mal uso o manipulación.</p>
   </div></section>
 
   <section class="b"><div class="wrap">
@@ -311,7 +312,10 @@ s{color:var(--mute);font-size:.9em}.price .pp{color:var(--acc)}.tag.promo{backgr
 <style>
 #pie{background:#0d0d0d;color:#eee;margin-top:40px}
 #pie .wrap{padding-block:44px 22px}
-.pgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px 40px}
+.pgrid{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1fr 1fr;gap:28px 36px}
+.pvis p{margin:0 0 10px;color:#a8a8a3;font-size:15px;line-height:1.5}.pvis p b{color:#fff;font-weight:600}
+#pie .pbtn2{display:inline-flex;align-items:center;gap:8px;border:1px solid #444;color:#fff;font-weight:600;padding:9px 14px;border-radius:8px;text-decoration:none;min-height:44px;margin-top:4px}#pie .pbtn2:hover{border-color:#888}
+.garan{margin:16px 0 0;padding:12px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
 .pcol{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .pcol h4{margin:0 0 8px;font-size:15px;color:#fff}
 .pcol button,.pcol>a{background:none;border:0;padding:4px 0;font:inherit;font-size:15px;color:#a8a8a3;cursor:pointer;text-align:left;text-decoration:none;min-height:32px}
@@ -323,18 +327,21 @@ s{color:var(--mute);font-size:.9em}.price .pp{color:var(--acc)}.tag.promo{backgr
 .pnote{margin:34px 0 0;padding:18px 0;border-top:1px solid #262626;border-bottom:1px solid #262626;font-size:15px;color:#ddd}
 .pbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;padding-top:16px;font-size:13px;color:#8d8d88}
 .pbot span{display:inline-flex;align-items:center;gap:8px}
-@media (max-width:760px){.pgrid{grid-template-columns:1fr 1fr}.pbrand{grid-column:1/-1}}
+@media (max-width:1000px){.pgrid{grid-template-columns:1fr 1fr 1fr}.pbrand,.pvis{grid-column:span 3}}@media (max-width:760px){.pgrid{grid-template-columns:1fr 1fr}.pbrand,.pvis{grid-column:1/-1}}
 </style>
 <footer id="pie"><div class="wrap">
  <div class="pgrid">
   <div class="pcol pbrand"><img id="pieLogo" alt="Gufo"><p>Armazones de diseño propio, pensados solo para ópticas. Venta mayorista con un asesor que conoce tu óptica.</p>
    <a class="pbtn" id="pieWa" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg><span>Hablar con mi asesor</span></a></div>
+  <div class="pcol pvis"><h4>Visitas y showroom</h4><p>Nuestros asesores visitan ópticas en su zona. Coordiná una visita por WhatsApp.</p>
+   <p><b>Showroom Córdoba</b><br>Mariano Fragueiro 1583, local B (reja blanca)<br>De 8 a 16 h</p>
+   <a class="pbtn2" id="pieVis" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg><span>Coordinar una visita</span></a></div>
   <div class="pcol"><h4>Comprar</h4><button data-fl="todos">Catálogo</button><button data-fl="promo">Promoción</button><button data-fl="cart">Mi pedido</button></div>
-  <div class="pcol"><h4>Ayuda</h4><button data-fa="ab-como">Cómo comprar</button><button data-fa="ab-cond">Condiciones y envíos</button></div>
+  <div class="pcol"><h4>Ayuda</h4><button data-fa="ab-como">Cómo comprar</button><button data-fa="ab-cond">Condiciones y envíos</button><button data-fa="ab-garantia">Falla de fábrica</button></div>
   <div class="pcol"><h4>Gufo</h4><button data-fa="">Quiénes somos</button><a href="https://www.google.com/maps/d/viewer?mid=1ONFiWpKZnuIFz-3teZXhbObjZw6H4Pw" target="_blank" rel="noopener">Puntos de venta</a><a href="https://www.instagram.com/gufo_gafas/" target="_blank" rel="noopener">Instagram · @gufo_gafas</a></div>
  </div>
  <p class="pnote">Venta mayorista de anteojos. Exclusiva para ópticas y comercios del rubro. No vendemos al público.</p>
- <div class="pbot"><span>© 2025 Gufo Eyewear · Buenos Aires, Argentina</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7z"/><circle cx="5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg> Envíos a todo el país · Gratis desde 15 unidades</span></div>
+ <div class="pbot"><span>© 2025 Gufo Eyewear · Buenos Aires, Argentina</span><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7z"/><circle cx="5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg> Envíos a todo el país · Cubrimos fallas de fábrica</span></div>
 </div></footer>
 
 <!-- PANEL EQUIPO -->
@@ -510,7 +517,8 @@ const openCart=o=>{$('drawer').hidden=!o;$('scrim').hidden=!o;if(o){$('done').hi
 
 $('salir').onclick=()=>{S.user=null;S.cart=[];S.mode='new';S.page='cat';show();scrollTo(0,0)};
 const go=pg=>{S.page=pg;show();scrollTo(0,0)};
-const pieWa=()=>{const a=$('pieWa');if(!a)return;const s=(S.user&&S.user.seller)||'Francis';a.href='https://wa.me/'+(WHATSAPP[s]||WHATSAPP.Francis)+'?text='+encodeURIComponent('Hola '+s+', te escribo desde el catálogo Gufo.');a.querySelector('span').textContent=S.user?'Hablar con '+s:'Hablar con un asesor'};
+const pieWa=()=>{const a=$('pieWa');if(!a)return;const s=(S.user&&S.user.seller)||'Francis';a.href='https://wa.me/'+(WHATSAPP[s]||WHATSAPP.Francis)+'?text='+encodeURIComponent('Hola '+s+', te escribo desde el catálogo Gufo.');a.querySelector('span').textContent=S.user?'Hablar con '+s:'Hablar con un asesor';
+ const v=$('pieVis');if(v)v.href='https://wa.me/'+(WHATSAPP[s]||WHATSAPP.Francis)+'?text='+encodeURIComponent('Hola '+s+', quiero coordinar una visita a mi óptica'+(S.user?' ('+S.user.optica+')':'')+'.')};
 $('pie').addEventListener('click',e=>{const b=e.target.closest('[data-fl],[data-fa]');if(!b)return;
  if(!S.user){scrollTo(0,0);return}
  if(b.dataset.fl){if(b.dataset.fl==='cart'){openCart(true);return}const ch=document.querySelector('[data-l="'+b.dataset.fl+'"]');go('cat');if(ch)ch.click();return}
