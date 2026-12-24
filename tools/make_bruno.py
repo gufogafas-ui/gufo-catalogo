@@ -47,6 +47,7 @@ rep('Qué incluye cada armazón y condiciones', 'Condiciones')
 h = h.replace('<meta property="og:url" content="https://gufogafas-ui.github.io/gufo-catalogo/">', '<meta property="og:url" content="https://gufogafas-ui.github.io/gufo-catalogo/bruno/">')
 h = h.replace('content="Armazones Gufo: Nueva Temporada y Promoción.', 'content="Armazones Gufo en Promoción.')
 h = h.replace('<link rel="manifest" href="manifest.json">', '')
+h = h.replace('<button data-fl="sel">Nueva Temporada</button>', '').replace('<button data-fa="ab-incluye">Qué incluye cada armazón</button>', '')
 out = root / 'bruno'
 out.mkdir(exist_ok=True)
 (out / 'index.html').write_text(h, encoding='utf-8')
